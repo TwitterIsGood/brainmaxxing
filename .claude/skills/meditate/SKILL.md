@@ -72,7 +72,7 @@ Apply all changes directly. The user reviews the diff.
 
 ### 7. Housekeep
 
-Update `brain/index.md` for any files added or removed.
+Run `python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/brain_index.py" --rebuild` after any files are added or removed. Do not hand-edit `brain/index.md`.
 
 ## Summary
 
