@@ -27,7 +27,7 @@ Tell the user this task doesn't need a plan and suggest implementing directly wi
 
 ## Step 1 — Load Principles
 
-Read `brain/principles.md`. Follow every `[[wikilink]]` and read each linked principle file. These principles govern all plan decisions — refer back to them throughout.
+Read `brain/principles.md`. Follow every `[[wikilink]]` and read each linked principle file. If the vault has more than 16 principles, read the core set first and only the others that the task needs. These principles govern all plan decisions — refer back to them throughout. If two principles conflict, use the conflict order in `brain/principles.md`.
 
 **Do NOT skip this. Do NOT use memorized principle content — always read fresh.**
 
@@ -100,6 +100,7 @@ Non-phase files (like `testing.md`) are fine alongside phases.
 ### Overview file
 
 Must include:
+- **Status** — `draft`, `active`, `completed`, or `archived`
 - **Context** — what problem this solves and why
 - **Scope** — what's included, what's explicitly excluded
 - **Constraints** — technical, platform, dependency, or pattern constraints
@@ -124,10 +125,10 @@ Order phases per the sequencing principle: infrastructure and shared types first
 
 ### Redesign check
 
-For changes touching existing code, apply redesign-from-first-principles:
+For changes touching existing code, apply redesign-from-first-principles when the current design would have to be bent around the new requirement:
 > "If we were building this from scratch with this requirement, what would we build?"
 
-Don't bolt changes onto existing designs — redesign holistically.
+Do not force a full redesign for a local bug fix or a change with one viable approach. If redesign conflicts with subtract-before-you-add, remove dead weight first, then redesign what remains.
 
 ### Alternatives check
 

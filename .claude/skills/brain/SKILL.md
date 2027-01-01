@@ -124,7 +124,7 @@ Ask: "Would I include this in a prompt for a *different* task?"
 - **Yes** -> write to `brain/`. It's durable knowledge.
 - **No, it's plan-specific** -> update the plan's docs instead.
 - **No, it's a skill issue** -> update the skill file directly.
-- **No, it needs follow-up work** -> file a todo.
+- **No, it needs follow-up work** -> add it to `brain/todos.md`. If the project already uses an issue tracker, file it there instead and link the issue from `brain/todos.md`.
 
 ## Maintenance
 

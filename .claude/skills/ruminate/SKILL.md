@@ -20,7 +20,7 @@ Conversation files live under `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/`. C
 
 ### 1. Read the brain
 
-Build a short topic list instead of loading every note:
+Build a short topic list instead of loading every note. If a snapshot is still needed, create a private one with `snapshot.py` and clean it up afterwards. Do not write snapshots to a fixed `/tmp` path.
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/scripts/extract-conversations.py" --topics "${CLAUDE_PROJECT_DIR}/brain"

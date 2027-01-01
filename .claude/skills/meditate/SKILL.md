@@ -19,11 +19,21 @@ Resolve paths from the project root. `${CLAUDE_PROJECT_DIR}` is the project root
 ### 1. Build snapshots
 
 ```bash
-sh "${CLAUDE_SKILL_DIR}/scripts/snapshot.sh" "${CLAUDE_PROJECT_DIR}/brain" /tmp/brain-snapshot.md
-sh "${CLAUDE_SKILL_DIR}/scripts/snapshot.sh" "${CLAUDE_PROJECT_DIR}/.claude/skills" /tmp/skills-snapshot.md
+BRAIN_SNAPSHOT=$(python3 "${CLAUDE_SKILL_DIR}/scripts/snapshot.py" "${CLAUDE_PROJECT_DIR}/brain")
+SKILLS_SNAPSHOT=$(python3 "${CLAUDE_SKILL_DIR}/scripts/snapshot.py" "${CLAUDE_PROJECT_DIR}/.claude/skills")
+python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/brain_mutate.py" hashes brain CLAUDE.md --output "${CLAUDE_PROJECT_DIR}/brain/.hashes.json"
 ```
 
-Files are delimited with `=== path/to/file.md ===` headers. Also locate the auto-memory directory (`~/.claude/projects/<project>/memory/`).
+The last stdout line of each snapshot command is the snapshot path. Files are delimited with `=== relative/path.md ===` headers. Completed or archived plans are omitted. Also locate the auto-memory directory (`${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/<encoded-project>/memory/`).
+
+Audit one top-level brain directory at a time when the vault is large: `principles/`, `codebase/`, `preferences/`, then `plans/`. Keep at most 16 core principles. If a snapshot is truncated, continue with the remaining directories instead of loading everything at once.
+
+After the audit, delete the snapshots:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/snapshot.py" --cleanup "$BRAIN_SNAPSHOT"
+python3 "${CLAUDE_SKILL_DIR}/scripts/snapshot.py" --cleanup "$SKILLS_SNAPSHOT"
+```
 
 ### 2. Auditor (blocking — its report feeds step 3)
 
@@ -77,7 +87,7 @@ After a delete or merge, update remaining references, record the topic in `brain
 
 ### 7. Housekeep
 
-Run `python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/brain_index.py" --rebuild` after any files are added or removed. Do not hand-edit `brain/index.md`.
+Run `python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/brain_index.py" --rebuild` after any files are added or removed. Do not hand-edit `brain/index.md`. Clean up snapshot files. There is no separate state-file cleanup beyond that.
 
 ## Summary
 
@@ -86,5 +96,5 @@ Run `python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/brain_index.py" --rebuild` aft
 - Pruned: [N notes deleted, M condensed, K merged]
 - Extracted: [N new principles, with one-line + evidence count each]
 - Skill review: [N findings, M applied]
-- Housekeep: [state files cleaned]
+- Housekeep: [index rebuilt, snapshots removed]
 ```

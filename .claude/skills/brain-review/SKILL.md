@@ -14,7 +14,7 @@ Thorough review grounded in project principles. **Do NOT make changes — the re
 
 ## Step 1 — Load Principles
 
-Read `brain/principles.md`. Follow every `[[wikilink]]` and read each linked principle file. These principles govern review judgments — refer back to them when evaluating issues.
+Read `brain/principles.md`. Follow every `[[wikilink]]` and read each linked principle file. If there are more than 16 principles, read the core set first and only the others the change needs. These principles govern review judgments — refer back to them when evaluating issues. If two principles conflict, use the conflict order in `brain/principles.md`.
 
 **Do NOT skip this. Do NOT use memorized principle content — always read fresh.**
 
@@ -60,10 +60,16 @@ Work through all sections in order. For each section, check against loaded princ
 
 If the review targets work against a plan phase:
 - Read the plan phase that was assigned.
-- Run `git diff --stat` and `git log --oneline` for the relevant commits.
+- Run `git diff --stat`, `git diff --cached --stat`, and `git ls-files --others --exclude-standard`. Include unstaged, staged, and untracked files.
 - Flag files changed outside the plan phase's stated scope as scope violations.
 
 If no plan phase applies, skip this subsection.
+
+If the review target is a plan rather than a code diff, check:
+- Scope and constraints are explicit
+- Each phase has verification
+- The plan does not implement, commit, or install skills
+- Principle conflicts are called out with the conflict order in `brain/principles.md`
 
 ### 2. Architecture
 - System design and component boundaries
@@ -107,7 +113,7 @@ For each changed file, check against loaded principles. Common violations:
 - Present 2–3 options with **LETTERS** (A, B, C), including "do nothing" where reasonable
 - For each option: implementation effort, risk, impact on other code, maintenance burden
 - Give a recommended option and why, mapped to principles
-- Ask whether the user agrees or wants a different direction
+- Do not ask after each issue. Save questions for the single prompt at the end
 
 ### Severity Guide
 
@@ -123,6 +129,7 @@ After presenting all issues, give an overall verdict:
 
 - **Accept**: All checks pass, scope clean, tests present and passing.
 - **Accept with notes**: Low-severity issues only. List them for optional follow-up.
+- **Needs revision**: Medium-severity issues found, even if none are high. List the required fixes.
 - **Revise**: High-severity issues found. Include specific actionable feedback — reference the exact file, line context, and principle violated.
 
 ## Interaction Rules

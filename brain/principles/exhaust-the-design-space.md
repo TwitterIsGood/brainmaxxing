@@ -2,7 +2,7 @@
 
 When facing a novel interaction or architectural decision with no established precedent, explore multiple concrete alternatives before committing to implementation. The cost of building the wrong thing dwarfs the cost of exploring three options.
 
-**The Rule:** For decisions where the right answer isn't obvious, build 2-3 competing prototypes or sketches. Compare them side-by-side. Only then commit.
+**The Rule:** For decisions where the right answer isn't obvious, sketch 2-3 competing alternatives. Build prototypes only during implementation, and only after the user has approved that exploration. Planning and review stay read-only. Compare the alternatives side-by-side. Only then commit.
 
 **When It Applies:**
 - Novel UI interactions (no prior art in the codebase)
