@@ -8,7 +8,7 @@ description: >-
 
 # Brain Plan
 
-Produce implementation plans grounded in project principles. Write plans to `brain/plans/`. **Do NOT implement anything — the plan is the deliverable.**
+Produce implementation plans grounded in project principles. Write plans to `brain/plans/`. **Do NOT implement anything — the plan is the deliverable.** Do not prototype, commit, install skills, or invoke write-capable skills such as `reflect`, `ruminate`, or `meditate`.
 
 **Progress tracking is optional.** If a task-list tool is available, create one item per step and mark it done as you go. If no such tool exists, keep a short checklist in your own notes and continue. Do not stop because a progress tool is missing.
 
@@ -63,9 +63,9 @@ Run multiple agents in parallel when investigating independent areas.
 
 ## Step 4 — Gather Domain Skills
 
-Check installed skills in `.claude/skills/` for any that match the plan's domain. **Invoke matched skills** — read their output and incorporate domain guidance into the plan.
+Check installed skills in `.claude/skills/` for any that match the plan's domain. Invoke only read-only or planning skills. Do not invoke `reflect`, `ruminate`, `meditate`, or any skill that writes memory, installs packages, or changes the repo.
 
-If the plan touches a domain **not covered** by installed skills, use `find-skills` to search for a relevant skill. If one is found, install it (project-local) and incorporate its guidance. Note what was installed so the user can see it. After the plan is written, delete any one-off skills that won't be needed again.
+Use only skills that are already installed. If a useful external skill is missing, name it in the plan and ask the user before installing anything. Record the source and version if the user later approves an install. Do not delete skills.
 
 ## Step 5 — Write the Plan
 

@@ -3,4 +3,8 @@
 .DS_Store
 brain/.index.lock
 brain/.index.*.tmp
+brain/.mutate.lock
+brain/.hashes.json
+brain/.backup/
+brain/.archive/
 

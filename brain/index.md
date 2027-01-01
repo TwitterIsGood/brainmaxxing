@@ -21,3 +21,6 @@
 
 ## Plans
 - [[plans/index]]
+
+## Other
+- [[rejected]]
