@@ -7,7 +7,7 @@ All agents are spawned as `subagent_type: "general-purpose"`. All agents are **r
 Every agent prompt should include:
 - Brain snapshot path: `/tmp/brain-snapshot.md` — Read this one file for all brain content
 - Brain vault path: `brain/`
-- Use Glob/Grep only for **codebase verification**, not for reading brain/skill files
+- Search the codebase only for **verification**, not for reading brain/skill files. Use file-search tools if they exist; otherwise use `rg` or `grep`
 - Return a structured markdown report
 
 ## Auditor
@@ -18,7 +18,7 @@ Prompt spec:
 
 - Read `/tmp/brain-snapshot.md` and parse it to build a wikilink map — no individual brain file reads needed
 - Use the file headers (`=== path ===`) as the on-disk file list for orphan detection
-- Cross-reference each note against the current codebase state (check if referenced files, patterns, tools, or decisions still exist) — the only part that requires Read/Grep/Glob calls
+- Cross-reference each note against the current codebase state (check if referenced files, patterns, tools, or decisions still exist) — the only part that requires reading or searching the codebase. Use Grep/Glob if available; otherwise use `rg`, `grep`, or `find`
 - Flag notes as:
   - **Outdated**: References code, tools, patterns, or decisions that no longer exist or have changed
   - **Redundant**: Says the same thing as another note
