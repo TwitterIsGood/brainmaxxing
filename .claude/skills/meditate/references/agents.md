@@ -1,6 +1,6 @@
 # Agent Prompt Specs
 
-All agents are spawned as `subagent_type: "general-purpose"`. All agents are **read-only** — they return structured markdown reports, no edits.
+All agents are spawned as the project agent `brain-auditor`. That agent has only Read, Grep, and Glob. All agents are **read-only** — they return structured markdown reports, no edits.
 
 ## Common prompt inclusions
 
@@ -45,7 +45,7 @@ Prompt spec:
 - Propose missing `[[wikilinks]]` between notes that reference the same concepts
 - Flag principles that appear to conflict; propose how to resolve or clarify the boundary
 - Propose rewording where a note's relationship to a principle is unclear
-- Do NOT propose merging principles — they are intentionally independent
+- Do NOT merge principles. You may flag a possible overlap for the user to decide. Principles stay independent unless the user approves a merge.
 
 **Section 2 — Distillation:**
 - Focus on codebase notes, preferences, and gotchas

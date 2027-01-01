@@ -3,11 +3,14 @@ name: meditate
 description: >-
   Audit and evolve the brain vault — prune outdated content, discover cross-cutting principles,
   review skills for structural encoding opportunities. Triggers: "meditate", "audit the brain".
+disable-model-invocation: true
 ---
 
 # Meditate
 
 **Quality bar:** A note earns its place by being **high-signal** (Claude would reliably get this wrong without it), **high-frequency** (comes up in most sessions or most tasks of a type), or **high-impact** (getting it wrong causes significant damage or wasted work). Everything else is noise. A lean, precise brain outperforms a comprehensive but bloated one.
+
+Follow the approval, backup, provenance, and write standards in the `brain` skill. Priority: the user's current instruction, then this skill's approval rules, then general principles. Do not merge principles unless the user approves. Do not archive a note the user asked to keep.
 
 Resolve paths from the project root. `${CLAUDE_PROJECT_DIR}` is the project root. `${CLAUDE_SKILL_DIR}` is this skill's directory. Quote every path. If a variable is unavailable, use the absolute path under `${CLAUDE_PROJECT_DIR}`.
 
@@ -24,7 +27,7 @@ Files are delimited with `=== path/to/file.md ===` headers. Also locate the auto
 
 ### 2. Auditor (blocking — its report feeds step 3)
 
-Spawn `general-purpose` subagent. See `references/agents.md` for the full prompt spec. Inputs: brain snapshot, auto-memory path, CLAUDE.md path.
+Spawn the read-only `brain-auditor` agent. See `references/agents.md` for the full prompt spec. Inputs: brain snapshot, auto-memory path, CLAUDE.md path.
 
 When delegating, include these constraints in the prompt. Subagents do not automatically inherit memory rules:
 
@@ -34,11 +37,11 @@ When delegating, include these constraints in the prompt. Subagents do not autom
 
 Audits brain notes, CLAUDE.md, and auto-memory for staleness, redundancy, low-value content, verbosity, and orphans. Returns a categorized report.
 
-**Early-exit gate:** If the auditor finds fewer than 3 actionable items, skip step 3 and go directly to step 4.
+**Early-exit gate:** If the auditor finds fewer than 3 actionable items, skip synthesis and distillation, but still run the skill review in step 3.
 
 ### 3. Reviewer (after auditor completes)
 
-Spawn one `general-purpose` subagent. See `references/agents.md` for the full prompt spec. Inputs: brain snapshot, skills snapshot, auditor report, `brain/principles.md`.
+Spawn one read-only `brain-auditor` agent. See `references/agents.md` for the full prompt spec. Inputs: brain snapshot, skills snapshot, auditor report, `brain/principles.md`.
 
 Give the reviewer the same read-only constraints as the auditor.
 
@@ -53,22 +56,24 @@ Present the user with a consolidated summary. See `references/agents.md` for the
 
 ### 5. Route skill-specific learnings
 
-Check all reports for findings that belong in skill files, not `brain/`. Update the skill's SKILL.md or references/ directly. Read the skill first to avoid duplication.
+Check all reports for findings that belong in skill files, not `brain/`. Propose updates to the skill's SKILL.md or references/. Read the skill first to avoid duplication. Do not apply skill changes until the user approves. Do not weaken any skill's approval rules.
 
 ### 6. Apply changes
 
-Apply all changes directly. The user reviews the diff.
+Present the complete proposal first. Apply only the changes the user approves. Before editing or deleting, record hashes and back up every affected file, including auto-memory. If hashes changed since the snapshot, stop and re-review.
 
-- **Outdated notes**: Update or delete
-- **Redundant notes**: Merge into the stronger note, delete the weaker
-- **Low-value notes**: Delete
+- **Outdated notes**: Update or archive
+- **Redundant notes**: Merge into the stronger note, archive the weaker
+- **Low-value notes**: Archive
 - **Verbose notes**: Condense in place
 - **New connections**: Add `[[wikilinks]]`
 - **Tensions**: Reword to clarify boundaries
 - **New principles**: Only from the distillation section, only if genuinely independent. Write brain files and update `brain/principles.md`
-- **Merge principles**: Look for principles that are subsets or specific applications of each other — merge the narrower into the broader
-- **CLAUDE.md issues**: Rewrite or delete
-- **Stale memories**: Delete or rewrite
+- **Merge principles**: Propose only. Do not merge unless the user approves
+- **CLAUDE.md issues**: Propose rewrite or deletion; apply only after approval
+- **Stale memories**: Propose archive or rewrite; apply only after approval
+
+After a delete or merge, update remaining references, record the topic in `brain/rejected.md`, and run `brain_mutate.py check-links`.
 
 ### 7. Housekeep
 

@@ -13,5 +13,7 @@ The human supervises asynchronously. Agents must stay unblocked — make reasona
 
 **Boundaries:**
 - **Irreversible actions** (force-push, delete production data, send external messages) still require confirmation
-- **Reversible actions** (write code, edit notes, split tasks) should proceed without blocking
+- **Memory and instruction changes** also require confirmation: deleting or rewriting brain notes, changing `CLAUDE.md`, changing skills, or relaxing a skill's own approval rules
+- **Reversible code edits** for the current task may proceed without blocking
 - **Product direction** comes from the human; *execution* should not block
+- **Priority:** the user's current instruction beats skill approval rules, and skill approval rules beat this principle

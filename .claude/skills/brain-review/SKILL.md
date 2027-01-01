@@ -8,7 +8,7 @@ description: >-
 
 # Brain Review
 
-Thorough review grounded in project principles. **Do NOT make changes — the review is the deliverable.**
+Thorough review grounded in project principles. **Do NOT make changes — the review is the deliverable.** Do not commit, and do not invoke write-capable skills such as `reflect`, `ruminate`, or `meditate`.
 
 **Progress tracking is optional.** If a task-list tool is available, create one item per step and mark it done as you go. If no such tool exists, keep a short checklist in your own notes and continue. Do not stop because a progress tool is missing.
 
@@ -48,9 +48,9 @@ Run multiple agents in parallel when investigating independent areas.
 
 Check installed skills in `.claude/skills/` for any that match the review's domain.
 
-**Invoke matched skills now** — read their output and use domain guidance to inform your review.
+**Invoke matched read-only skills now** — read their output and use domain guidance to inform your review. Do not invoke `reflect`, `ruminate`, `meditate`, or `brain-review` itself.
 
-For domains not covered by installed skills, use `find-skills` to search for a relevant skill.
+For domains not covered by installed skills, name the gap. Do not install skills during review.
 
 ## Step 5 — Assessment Pipeline
 

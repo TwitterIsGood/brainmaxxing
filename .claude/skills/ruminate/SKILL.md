@@ -3,11 +3,14 @@ name: ruminate
 description: >-
   Mine past Claude Code conversations for uncaptured patterns, corrections, and knowledge.
   Cross-references with existing brain content. Triggers: "ruminate", "mine my history".
+disable-model-invocation: true
 ---
 
 # Ruminate
 
 Mine conversation history for brain-worthy knowledge that was never captured. Complements `reflect` (current session) and `meditate` (brain vault audit) by looking at the full archive of past conversations.
+
+Follow the approval, backup, provenance, and write standards in the `brain` skill. Do not relax this skill's approval rules. `never-block-on-the-human` does not authorize unapproved writes.
 
 Resolve paths from the project root. `${CLAUDE_PROJECT_DIR}` is the project root. `${CLAUDE_SKILL_DIR}` is this skill's directory (`.claude/skills/ruminate`). If a variable is unavailable, use the absolute path under `${CLAUDE_PROJECT_DIR}/.claude/skills/ruminate`. Quote every path.
 
@@ -50,6 +53,8 @@ Each agent's prompt should include:
 - The batch manifest path (`$OUT_DIR/batches/batch_N.txt`)
 - The output path (`$OUT_DIR/findings_N.md`)
 - The list of topics **already captured** in the brain (compiled from step 1) — so agents skip known knowledge
+- Topics in `brain/rejected.md`, which must not be proposed again without new evidence
+- Exclude the current ruminate session and any notes that were derived from existing brain content
 - Instructions to extract from each conversation:
   - **User corrections**: times the user corrected the assistant's approach, code, or understanding
   - **Recurring preferences**: things the user explicitly asked for or pushed back on repeatedly
@@ -70,7 +75,7 @@ After all agents complete, read all findings files. Cross-reference with existin
 
 **Filter by frequency and impact.** Most findings won't be worth adding. Apply these filters before presenting:
 
-- **Frequency**: Did this come up in multiple conversations, or was the user correcting the same mistake repeatedly? One-off corrections are usually not worth a brain entry — the brain should capture *patterns*, not incidents.
+- **Frequency**: Count independent original conversations only. Do not count the agent's earlier summaries or notes derived from existing memory as extra evidence. One-off corrections are usually not worth a brain entry unless the user asked to remember that correction.
 - **Factual accuracy**: Is something in the brain now wrong? These are always worth fixing regardless of frequency.
 - **Impact**: Would failing to capture this cause repeated wasted effort in future sessions?
 
@@ -80,9 +85,9 @@ After all agents complete, read all findings files. Cross-reference with existin
 
 Present findings to the user in a table with columns: finding, frequency/evidence, and proposed action. Be honest about which findings are one-offs vs. recurring patterns — let the user decide what's worth adding.
 
-**Route skill-specific learnings.** Check if any findings are about how a specific skill should work — its process, prompts, edge cases, or troubleshooting. Update the skill's SKILL.md directly. Read the skill first to avoid duplicating or contradicting existing content.
+**Route skill-specific learnings.** Check if any findings are about how a specific skill should work — its process, prompts, edge cases, or troubleshooting. Propose a skill update. Read the skill first to avoid duplicating or contradicting existing content. Do not apply skill or hook changes until the user approves. Do not weaken this skill's approval rules.
 
-Apply only the changes the user approves. Follow brain writing conventions:
+Apply only the changes the user approves. Before writing, back up affected files. If the user rejects a finding, record it in `brain/rejected.md`. Follow brain writing conventions:
 
 - One topic per file, organized in directories
 - Use `[[wikilinks]]` to connect related notes
