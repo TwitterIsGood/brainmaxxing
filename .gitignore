@@ -7,4 +7,5 @@ brain/.mutate.lock
 brain/.hashes.json
 brain/.backup/
 brain/.archive/
+.claude/ruminate-state.json
 
