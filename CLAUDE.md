@@ -8,3 +8,4 @@ Skills live in `.claude/skills/` so Claude Code can load them. Invoke `/brain`, 
 - **Write** after mistakes, corrections, or notable codebase learnings.
 - **Structure:** One topic per file. Directories with `[[wikilink]]` indexes — no inlined content.
 - **Maintain:** Delete outdated notes and stale artifacts.
+- **Index:** Do not hand-edit `brain/index.md`. Rebuild it with `python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/brain_index.py" --rebuild`.

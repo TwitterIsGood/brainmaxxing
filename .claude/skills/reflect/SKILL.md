@@ -23,7 +23,7 @@ Review the conversation and persist learnings — to `brain/`, to skill files, o
    - Repeated manual steps that could be automated or encoded
 3. **Skip** anything trivial or already captured in existing brain files
 4. **Route each learning** to the right destination (see Routing below)
-5. **Update `brain/index.md`** if any brain files were added or removed
+5. If any brain files were added or removed, run `python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/brain_index.py" --rebuild`
 
 ## Routing
 

@@ -1,10 +1,5 @@
-#!/bin/bash
-# Inject brain index at session start so the agent knows what knowledge is available.
-
-BRAIN_INDEX="$CLAUDE_PROJECT_DIR/brain/index.md"
-
-if [ -f "$BRAIN_INDEX" ]; then
-  echo "Brain vault index — read the relevant files before acting:"
-  echo ""
-  cat "$BRAIN_INDEX"
-fi
+#!/usr/bin/env bash
+# Refresh the brain index, then inject a short category summary at session start.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+exec python3 "$HERE/brain_index.py" --hook

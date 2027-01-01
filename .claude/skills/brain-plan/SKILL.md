@@ -155,7 +155,7 @@ Per prove-it-works: "it compiles" is not verification. Every phase must describe
 
 Update `brain/plans/index.md` with a wikilink to the new plan's overview.
 
-Do NOT edit `brain/index.md` — the auto-index hook maintains it automatically.
+Do not hand-edit `brain/index.md`. After writing plan files, run `python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/brain_index.py" --rebuild`.
 
 ## Step 8 — Present to User
 
