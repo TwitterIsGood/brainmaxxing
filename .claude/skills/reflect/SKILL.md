@@ -18,7 +18,7 @@ Follow the approval, backup, provenance, and write standards in the `brain` skil
 1. **Read `brain/index.md` and `brain/rejected.md`** to understand what notes already exist and which topics were rejected
 2. **Scan the conversation** for:
    - Mistakes made and corrections received
-   - User preferences and workflow patterns
+   - User preferences and workflow patterns. Store durable preferences in `brain/preferences/`. Do not store one-off task instructions as preferences.
    - Codebase knowledge gained (architecture, gotchas, patterns)
    - Tool/library quirks discovered
    - Decisions made and their rationale
@@ -57,7 +57,7 @@ If a learning is about how a specific skill works — its process, prompts, or e
 
 ### Backlog items
 
-Follow-up work that can't be done during reflection — bugs, non-trivial rewrites, tooling gaps. File as a todo or backlog item.
+Follow-up work that can't be done during reflection — bugs, non-trivial rewrites, tooling gaps. Add it to `brain/todos.md`, or to the project's issue tracker if one exists.
 
 ## Summary
 

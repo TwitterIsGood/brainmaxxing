@@ -23,4 +23,6 @@
 - [[plans/index]]
 
 ## Other
+- [[preferences]]
 - [[rejected]]
+- [[todos]]

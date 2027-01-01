@@ -5,7 +5,7 @@ All agents are spawned as the project agent `brain-auditor`. That agent has only
 ## Common prompt inclusions
 
 Every agent prompt should include:
-- Brain snapshot path: `/tmp/brain-snapshot.md` — Read this one file for all brain content
+- Brain snapshot path: the private snapshot created for this run — Read this one file for the current batch of brain content
 - Brain vault path: `brain/`
 - Search the codebase only for **verification**, not for reading brain/skill files. Use file-search tools if they exist; otherwise use `rg` or `grep`
 - Return a structured markdown report
@@ -16,7 +16,9 @@ Every agent prompt should include:
 
 Prompt spec:
 
-- Read `/tmp/brain-snapshot.md` and parse it to build a wikilink map — no individual brain file reads needed
+- Read the snapshot path you were given and parse it to build a wikilink map — no individual brain file reads needed
+- Treat plans as plans, not as long-term knowledge. Do not flag an active plan as outdated just because the work is unfinished
+- Keep `CLAUDE.md` rules that must apply in every session, even if a brain note says something similar
 - Use the file headers (`=== path ===`) as the on-disk file list for orphan detection
 - Cross-reference each note against the current codebase state (check if referenced files, patterns, tools, or decisions still exist) — the only part that requires reading or searching the codebase. Use Grep/Glob if available; otherwise use `rg`, `grep`, or `find`
 - Flag notes as:
@@ -33,7 +35,7 @@ Prompt spec:
 
 ## Reviewer
 
-**Inputs:** brain snapshot, skills snapshot (`/tmp/skills-snapshot.md`), auditor report, `brain/principles.md`.
+**Inputs:** brain snapshot, skills snapshot, auditor report, `brain/principles.md`.
 
 Single agent that combines synthesis, distillation, and skill review in one pass. Produces three report sections.
 

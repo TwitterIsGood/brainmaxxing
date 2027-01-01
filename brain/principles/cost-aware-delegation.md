@@ -9,4 +9,4 @@ Every delegation boundary has a budget. Account for delegation overhead itself, 
 - **Front-load context to avoid rediscovery costs:** Every piece of analysis withheld is a turn wasted. Cost of a longer prompt is one read; cost of rediscovery is multiple turns
 - **Hard-cap scope:** Limit files per phase. One function/type + tests per unit of work. Without caps, work expands
 - **Account for coordination overhead:** Team coordination costs turns. Direct task delegation returns results without coordination tax
-- **Exit smart, not late:** Commit passing work before your budget runs out, not at the last moment
+- **Exit smart, not late:** During implementation, commit passing work before your budget runs out, not at the last moment. Planning and review do not commit.
